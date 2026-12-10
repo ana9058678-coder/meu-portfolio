@@ -11,88 +11,209 @@
   <link rel="stylesheet" href="style.css">
 
   <style>
+    body {
+      min-height: 100vh;
+      background: #090909;
+      color: #f5f5f5;
+    }
+
     .painel {
-      max-width: 900px;
-      margin: 50px auto;
-      padding: 25px;
+      max-width: 1000px;
+      margin: 55px auto;
+      padding: 30px;
     }
 
     .painel h1 {
-      color: #7041a6;
-      margin-bottom: 10px;
+      color: #ffffff;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 38px;
+      margin-bottom: 12px;
+    }
+
+    .painel h1 span {
+      color: #d71932;
+    }
+
+    .painel > p {
+      color: #bdb5b6;
+      line-height: 1.7;
+    }
+
+    .painel h2 {
+      color: #ffffff;
+      font-family: 'Playfair Display', Georgia, serif;
+      margin-bottom: 18px;
     }
 
     .form-projeto {
-      background: #fff;
-      padding: 25px;
-      border-radius: 16px;
-      box-shadow: 0 4px 20px #00000012;
-      margin-top: 25px;
+      background: linear-gradient(145deg, #1b1919, #100e0f);
+      padding: 30px;
+      border: 1px solid #51212b;
+      border-radius: 18px;
+      box-shadow: 0 15px 40px #00000055;
+      margin-top: 35px;
     }
 
     .form-projeto label {
       display: block;
-      margin-top: 15px;
-      font-weight: bold;
+      margin-top: 20px;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #f0e9ea;
     }
 
     .form-projeto input,
     .form-projeto textarea {
       width: 100%;
-      padding: 12px;
-      margin-top: 7px;
-      border: 1px solid #ddd;
-      border-radius: 8px;
+      padding: 14px;
+      background: #0b0b0b;
+      color: #ffffff;
+      border: 1px solid #443337;
+      border-radius: 9px;
       font: inherit;
       box-sizing: border-box;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .form-projeto input::placeholder,
+    .form-projeto textarea::placeholder {
+      color: #817779;
+    }
+
+    .form-projeto input:focus,
+    .form-projeto textarea:focus {
+      border-color: #d71932;
+      box-shadow: 0 0 0 3px #d7193220;
+    }
+
+    .form-projeto input[type="file"] {
+      cursor: pointer;
+    }
+
+    .form-projeto input[type="file"]::file-selector-button {
+      background: #a30f25;
+      color: white;
+      border: none;
+      padding: 9px 13px;
+      border-radius: 6px;
+      margin-right: 12px;
+      cursor: pointer;
     }
 
     .form-projeto textarea {
-      min-height: 120px;
+      min-height: 130px;
       resize: vertical;
     }
 
-    .form-projeto button {
-      margin-top: 20px;
-      padding: 13px 22px;
-      border: none;
-      border-radius: 8px;
-      background: #7041a6;
+    .form-projeto button,
+    .botao-sair {
+      margin-top: 22px;
+      padding: 14px 24px;
+      border: 1px solid #d71932;
+      border-radius: 9px;
+      background: #a30f25;
       color: white;
       cursor: pointer;
       font-weight: bold;
+      font-family: inherit;
+      transition: 0.3s;
+    }
+
+    .form-projeto button:hover,
+    .botao-sair:hover {
+      background: #d71932;
+      transform: translateY(-2px);
+      box-shadow: 0 7px 18px #d7193235;
+    }
+
+    .form-projeto button:disabled,
+    .botao-sair:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
     }
 
     .mensagem-painel {
-      margin-top: 15px;
+      margin-top: 18px;
+      line-height: 1.6;
     }
 
     .lista-painel {
-      margin-top: 35px;
+      margin-top: 45px;
     }
 
     .projeto-admin {
-      background: white;
-      padding: 18px;
-      margin-top: 15px;
-      border-radius: 12px;
-      box-shadow: 0 3px 12px #00000010;
+      background: linear-gradient(145deg, #1b1919, #100e0f);
+      padding: 22px;
+      margin-top: 18px;
+      border: 1px solid #492027;
+      border-radius: 14px;
+      box-shadow: 0 8px 25px #00000035;
+      color: #eeeeee;
+    }
+
+    .projeto-admin h3 {
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .projeto-admin p {
+      color: #c3babb;
+      line-height: 1.7;
+    }
+
+    .projeto-admin img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 9px;
+    }
+
+    .projeto-admin button {
+      padding: 10px 16px;
+      margin: 12px 8px 0 0;
+      border: 1px solid #d71932;
+      border-radius: 7px;
+      background: #a30f25;
+      color: #ffffff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .projeto-admin button:hover {
+      background: #d71932;
     }
 
     .botao-sair {
       float: right;
-      padding: 10px 16px;
-      border: none;
-      border-radius: 8px;
-      background: #7041a6;
-      color: white;
-      cursor: pointer;
+      margin-top: 0;
+      padding: 11px 20px;
+    }
+
+    #listaProjetos {
+      color: #c3babb;
+      line-height: 1.7;
     }
 
     @media (max-width: 600px) {
       .painel {
         margin: 25px auto;
         padding: 18px;
+      }
+
+      .painel h1 {
+        font-size: 29px;
+      }
+
+      .form-projeto {
+        padding: 22px;
+      }
+
+      .botao-sair {
+        float: none;
+        display: block;
+        margin: 0 0 25px auto;
       }
     }
   </style>
@@ -119,9 +240,13 @@
       Sair
     </button>
 
-    <h1>Painel Administrativo</h1>
+    <h1>Painel <span>Administrativo</span></h1>
 
-    <p>Olá! Aqui você pode gerenciar os projetos do seu portfólio.</p>
+    <p>
+      Bem-vindo(a) à área administrativa!
+      Aqui você pode cadastrar e gerenciar os projetos
+      que aparecem no seu portfólio.
+    </p>
 
     <section class="form-projeto">
 
